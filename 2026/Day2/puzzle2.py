@@ -1,15 +1,16 @@
 import math
 def main():
-    input = "Day2\\test.txt"
+    input = "input.txt"
     path = []
     with open(input, 'r') as file:
         for line in file: #stupid, there should only be one
-            path = list(line)
+            path = list(line.strip())
         #print(path)
     file.close() #do i need this?
 
     #waypoints = {"r": 0, "o": 1,"y": 2,"g": 3,"b": 4,"v": 5}
     waypoints = ['r', 'o', 'y', 'g', 'b', 'v']
+    
     path = rearrange_path(path, waypoints)
 
     
@@ -57,21 +58,24 @@ def rearrange_path(path: list, waypoints: list) -> list:
 
     while len(path) > 0:
         largest = 0
-        largest_dist = 0
+        largest_dist = -1
+        found = False
         for i in range(len(path)):
             current_point = rearranged[len(rearranged)-1]
             if path[i] == current_point:
-                rearranged.append(path[i])
-                path.pop(i)
+                rearranged.append(path.pop(i))
+                found = True
                 break
             dist = 0
-            dist = get_steps(get_index_of(path[i], waypoints), get_index_of(current_point, waypoints), waypoints)
+            dist = get_steps(get_index_of(current_point, waypoints), get_index_of(path[i], waypoints), waypoints)
             
             if dist > largest_dist:
                 largest = i
                 largest_dist = dist
-        rearranged.append(path[largest])
-        path.pop(largest)
+        
+        if not found:
+            rearranged.append(path.pop(largest))
+            
         
         
 

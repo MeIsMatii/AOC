@@ -1,4 +1,3 @@
-import math
 def main():
     input = "Day2\\input.txt"
     path = []

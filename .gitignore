@@ -1,2 +1,3 @@
-testInput.txt
-puzzleInput.txt
+test*.txt
+puzzle*.txt
+input*.txt

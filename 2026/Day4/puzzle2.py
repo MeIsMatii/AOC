@@ -29,24 +29,6 @@ def get_min_instructions(barcode: list[str])-> int:
 
     return len(barcode)
 
-    
-    
-
-
-def get_occurences(barcode: list[str])-> dict[str, int]:
-    seen_chars: dict[str, int] = dict()
-        
-    for char in barcode:
-        if not char in seen_chars:
-            seen_chars.update({char: 1})
-        else:
-            seen_chars[char] += 1
-        
-    return seen_chars
-
-
-
-
 
 if __name__ == "__main__":
     assert get_min_instructions(list("rro???g?g?????r???????g???yy?v?o???vb?g???y??v?or????r?o????????r??v?r")) == 16

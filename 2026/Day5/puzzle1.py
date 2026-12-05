@@ -21,7 +21,7 @@ def main() :
 
                 if num not in found_nums:
                     found_nums.append(num)
-
+    found_nums.sort()
     print(found_nums)
 
     sum = 0
